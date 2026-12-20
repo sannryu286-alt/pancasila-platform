@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Selaras v2 - animasi. Satu bahasa gerak: easing panjang yang melambat di akhir.
+   Semua efek mati otomatis bila perangkat meminta "kurangi gerakan".
+   ========================================================================== */
+@keyframes panelIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateX(40px)}}
+@keyframes grow{from{height:0}to{height:var(--h)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinBack{to{transform:rotate(-360deg)}}
+@keyframes pulseBar{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+@keyframes archIn{from{opacity:0;transform:translateY(90px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(24px,-18px)}}
+
+/* Pembuka: judul muncul kata demi kata dari balik topeng */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.wi{display:inline-block;transform:translateY(112%) rotate(3deg);transform-origin:left bottom;transition:transform 1.1s var(--ease-out) calc(var(--i,0) * 70ms + 120ms)}
+.ready .wi{transform:none}
+
+/* Elemen hero masuk berurutan setelah preloader/curtain selesai */
+.js:not(.ready) [data-in]{opacity:0}
+.ready [data-in]{animation:fadeUp 1s var(--ease-out) backwards;animation-delay:calc(var(--k,0) * 120ms + 450ms)}
+.js:not(.ready) .band{opacity:0}
+.ready .band{animation:archIn 1.3s var(--ease-out) backwards;animation-delay:calc(var(--k,0) * 110ms + 550ms)}
+.band:nth-child(1){--k:0}.band:nth-child(2){--k:1}.band:nth-child(3){--k:2}.band:nth-child(4){--k:3}.band:nth-child(5){--k:4}
+
+/* Ornamen bintang: berputar sangat pelan, lingkar berlawanan arah */
+.ring-rot{transform-origin:50% 50%;animation:spin 140s linear infinite}
+.ring-rot.back{animation:spinBack 200s linear infinite}
+.hero-deco .glow{animation:drift 16s ease-in-out infinite}
+.float{animation:floaty 7s ease-in-out infinite}
+
+/* Reveal saat scroll: naik + sedikit blur yang menajam */
+.js .reveal{opacity:0;transform:translateY(34px);filter:blur(5px);transition:opacity 1s var(--ease-out),transform 1.1s var(--ease-out),filter 1s var(--ease-out);transition-delay:var(--d,0ms)}
+.js .reveal.in{opacity:1;transform:none;filter:none}
+
+/* Garis hairline di bawah judul seksi menggambar diri saat muncul */
+.section-head h2::after{content:"";display:block;width:56px;height:3px;margin-top:.9rem;background:var(--gold);border-radius:3px;transform-origin:left;transition:transform 1s var(--ease-out) .35s}
+.js .section-head.reveal:not(.in) h2::after{transform:scaleX(0)}
+
+/* Preloader */
+.preloader .brand-mark i{transform-origin:bottom;animation:pulseBar 1.1s ease-in-out infinite}
+.preloader .brand-mark i:nth-child(2){animation-delay:.1s}.preloader .brand-mark i:nth-child(3){animation-delay:.2s}
+.preloader .brand-mark i:nth-child(4){animation-delay:.3s}.preloader .brand-mark i:nth-child(5){animation-delay:.4s}
+
+/* Transisi halaman memakai tirai (lihat .curtain di style.css) */
+.js .page{animation:fadeUp .9s var(--ease-out) .05s backwards}
+
+/* Mikro-interaksi */
+.btn i{transition:transform .5s var(--ease-out)}
+.btn:hover i{transform:translateX(3px)}
+.field input,.field textarea{transition:transform .4s var(--ease-out),border-color .3s,box-shadow .3s,background .3s}
+.field input:focus,.field textarea:focus{transform:translateY(-1px)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none;filter:none}
+  .wi{transform:none}
+}
